@@ -1,0 +1,183 @@
+[
+  {
+    "action": "clip",
+    "body": {
+      "episode": "a",
+      "series": "西岸",
+      "topic": "经济",
+      "seconds": 40,
+      "active": true
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "clip",
+    "body": {
+      "episode": "b",
+      "series": "南港",
+      "topic": "经济",
+      "seconds": 60,
+      "active": true
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "calibrate",
+    "body": {
+      "surface": "home",
+      "first": 100,
+      "examined": [
+        "50",
+        "25"
+      ]
+    },
+    "expect": {
+      "propensities": {
+        "1": 1.0,
+        "2": 0.5,
+        "3": 0.25
+      }
+    }
+  },
+  {
+    "action": "calibrate",
+    "body": {
+      "surface": "home",
+      "first": 100,
+      "examined": [
+        "40",
+        "80"
+      ]
+    },
+    "error": "not_monotone"
+  },
+  {
+    "action": "expose",
+    "body": {
+      "card": "c1",
+      "surface": "home",
+      "episode": "a",
+      "session": "s",
+      "position": 1
+    },
+    "expect": {
+      "chance": 1.0
+    }
+  },
+  {
+    "action": "expose",
+    "body": {
+      "card": "c2",
+      "surface": "home",
+      "episode": "b",
+      "session": "s",
+      "position": 2
+    },
+    "expect": {
+      "chance": 0.5
+    }
+  },
+  {
+    "action": "listen",
+    "body": {
+      "card": "c1",
+      "played": 8,
+      "audible": true
+    },
+    "expect": {
+      "engaged": true
+    }
+  },
+  {
+    "action": "listen",
+    "body": {
+      "card": "c2",
+      "played": 2,
+      "audible": true
+    },
+    "expect": {
+      "engaged": false
+    }
+  },
+  {
+    "action": "recommend",
+    "body": {
+      "shelf": "r",
+      "surface": "home",
+      "topic": "经济",
+      "quota": 2
+    },
+    "expect": {
+      "picks": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "action": "listen",
+    "body": {
+      "card": "c2",
+      "played": 6,
+      "audible": true
+    },
+    "expect": {
+      "engaged": true
+    }
+  },
+  {
+    "action": "listen",
+    "body": {
+      "card": "c2",
+      "played": 7,
+      "audible": true
+    },
+    "error": "replayed"
+  },
+  {
+    "action": "recommend",
+    "body": {
+      "shelf": "r",
+      "surface": "home",
+      "topic": "经济",
+      "quota": 2
+    },
+    "expect": {
+      "picks": [
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "action": "clip",
+    "body": {
+      "episode": "b",
+      "series": "南港",
+      "topic": "经济",
+      "seconds": 60,
+      "active": false
+    },
+    "expect": {
+      "active": false
+    }
+  },
+  {
+    "action": "recommend",
+    "body": {
+      "shelf": "r",
+      "surface": "home",
+      "topic": "经济",
+      "quota": 2
+    },
+    "expect": {
+      "picks": [
+        "a"
+      ]
+    }
+  }
+]
